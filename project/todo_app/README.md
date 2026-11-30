@@ -10,7 +10,6 @@ Network exchange between services is done with a single Ingress and two ClusterI
 ### Create k3d cluster with port forward from host to agent node
 ```
 k3d cluster create -p 8081:80@loadbalancer --agents 2
-kubectl apply -f shared_storage/manifests
 docker exec k3d-k3s-default-agent-0 mkdir -p /tmp/kube
 ```
 
@@ -21,8 +20,11 @@ k3d image import maelcom/todo_app:2.2
 ```
 
 ### Deploy to existing k3d cluster
+Moved all project parts to namespace and directory `project`.
+Their shared storage insfrastructure moved to `project/infra`.
+
 ```
-kubectl apply -f manifests
+kubectl apply -f "project/*/manifests"
 kubectl logs -f deployments/todo-app-dep
 kubectl logs -f deployments/todo-backend-dep
 ```
