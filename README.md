@@ -17,3 +17,4 @@
 ### Chapter 3
 - [2.1.](https://github.com/Maelcom/KubernetesSubmissions/tree/2.1)
 - [2.2.](https://github.com/Maelcom/KubernetesSubmissions/tree/2.2/todo_app)
+- [2.3.](https://github.com/Maelcom/KubernetesSubmissions/tree/2.3/exercises)
