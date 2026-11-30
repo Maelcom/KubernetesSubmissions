@@ -17,6 +17,12 @@ spec:
         - name: shared-files
           persistentVolumeClaim:
             claimName: shared-files-claim
+        - name: config
+          configMap:
+            name: log-output-configmap
+            items:
+              - key: "information.txt"
+                path: "information.txt"
       containers:
         - name: log-writer
           image: maelcom/log_writer:1.11
@@ -28,12 +34,22 @@ spec:
               value: "/app/files/log_output.log"
 
         - name: log-reader
-          image: maelcom/log_reader:2.1
+          image: maelcom/log_reader:2.5
           volumeMounts:
             - name: shared-files
               mountPath: /app/files
+            - name: config
+              mountPath: "/app/config"
+              readOnly: true
           env:
             - name: LOG_FILE
               value: "/app/files/log_output.log"
             - name: PONG_COUNT_URL
               value: "http://pingpong-svc:2348/pings"
+            - name: INFO_FILE
+              value: "config/information.txt"
+            - name: MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: log-output-configmap
+                  key: MESSAGE
