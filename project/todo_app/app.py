@@ -2,7 +2,6 @@ import logging
 import os
 import random
 import time
-import urllib.request
 from pathlib import Path
 
 import requests

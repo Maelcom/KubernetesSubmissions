@@ -27,3 +27,5 @@ spec:
           env:
             - name: TODOS_BACKEND_URL
               value: "http://todo-backend-svc:2349/todos"
+            - name: PORT
+              value: "8000"
