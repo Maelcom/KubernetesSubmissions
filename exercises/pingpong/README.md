@@ -4,6 +4,8 @@ Responds to HTTP GET `/pings` with raw `count` without incrementing the counter.
 
 Defines shared Ingress for both itself and `log_output` app.
 
+Now stores the counter in postgres DB running in a StatefulSet.
+
 ### Create k3d cluster with port forward from host to loadbalancer
 ```
 k3d cluster create -p 8081:80@loadbalancer --agents 2
@@ -13,8 +15,7 @@ docker exec k3d-k3s-default-agent-0 mkdir -p /tmp/kube
 
 ### Deploy to existing k3d cluster
 ```
-kubectl apply -f log_output/manifests
-kubectl apply -f pingpong/manifests
+kubectl apply -f "exercises/*/manifests"
 kubectl logs -f deployments/pingpong-dep
 ```
 

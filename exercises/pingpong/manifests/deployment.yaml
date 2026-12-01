@@ -15,4 +15,7 @@ spec:
     spec:
       containers:
         - name: pingpong
-          image: maelcom/pingpong:2.1
+          image: maelcom/pingpong:2.7
+          env:
+            - name: DATABASE_URL
+              value: "postgres://postgres:testpg@postgres-svc:5432"
