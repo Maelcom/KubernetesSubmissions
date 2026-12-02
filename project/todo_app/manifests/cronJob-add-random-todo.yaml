@@ -1,0 +1,27 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: add-random-todo
+  namespace: project
+spec:
+  schedule: "0 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: curl
+            image: curlimages/curl:8.23.0
+            env:
+              - name: RANDOM_WIKI_URL
+                value: "https://en.wikipedia.org/wiki/Special:Random"
+              - name: TODOS_BACKEND_URL
+                value: "http://todo-backend-svc:2349/todos"
+
+            command: ["/bin/sh", "-c"]
+            args:
+              - |
+                RANDOM_URL=$(curl -fsS -o /dev/null -w '%{redirect_url}' $RANDOM_WIKI_URL)
+                echo "Random article: $RANDOM_URL"
+                curl -fsS -F "todo-input=$RANDOM_URL" $TODOS_BACKEND_URL
+          restartPolicy: OnFailure
