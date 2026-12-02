@@ -15,8 +15,10 @@ spec:
     spec:
       containers:
         - name: todo-backend
-          image: maelcom/todo_app:2.2
+          image: maelcom/todo_app:2.8
           command: ["python", "backend.py"]
           env:
             - name: PORT
               value: "8000"
+            - name: DATABASE_URL
+              value: "postgres://postgres:testpg@postgres-svc:5432"
