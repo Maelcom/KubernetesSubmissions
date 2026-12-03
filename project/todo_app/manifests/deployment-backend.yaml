@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: todo-backend
-          image: maelcom/todo_app:2.8
+          image: maelcom/todo_app:2.10
           command: ["python", "backend.py"]
           env:
             - name: PORT

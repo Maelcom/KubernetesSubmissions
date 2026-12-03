@@ -1,9 +1,13 @@
 import atexit
+import logging
 import os
 
 from flask import Flask, jsonify, redirect, request
 from psycopg.rows import scalar_row
 from psycopg_pool import ConnectionPool
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 PORT = int(os.getenv("PORT") or "8000")
 app = Flask(__name__)
@@ -32,6 +36,15 @@ def get_todos() -> list[str]:
 
 
 def add_todo(text):
+    max_len = 140
+    text = text.strip()
+
+    if len(text) > max_len:
+        logger.error(f"Rejected todo (too long {len(text)}>{max_len}): {text}")
+        return
+
+    logger.info(f"Created todo: {text}")
+
     with pool.connection() as conn, conn.cursor() as cur:
         cur.execute("INSERT INTO todos (text) VALUES (%s);", (text,))
         return

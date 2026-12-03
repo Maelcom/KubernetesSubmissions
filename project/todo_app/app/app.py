@@ -7,14 +7,15 @@ from pathlib import Path
 import requests
 from flask import Flask, render_template, send_file
 
-PORT = int(os.getenv("PORT") or "8000")
+logger = logging.getLogger(__name__)
+
 PIC_TTL_SECONDS = 600
 SHARED_FILES_PATH = "files"
 PIC_FILE = "placeholder.jpg"
 PIC_PATH = os.path.join(SHARED_FILES_PATH, PIC_FILE)
 TODOS_BACKEND_URL = os.getenv("TODOS_BACKEND_URL") or "/todos"
 
-logger = logging.getLogger(__name__)
+PORT = int(os.getenv("PORT") or "8000")
 app = Flask(__name__)
 
 

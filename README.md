@@ -24,3 +24,4 @@
 - [2.7.](https://github.com/Maelcom/KubernetesSubmissions/tree/2.7/exercises/pingpong)
 - [2.8.](https://github.com/Maelcom/KubernetesSubmissions/tree/2.8/project)
 - [2.9.](https://github.com/Maelcom/KubernetesSubmissions/tree/2.9/project/todo_app)
+- [2.10.](https://github.com/Maelcom/KubernetesSubmissions/tree/2.10/project)

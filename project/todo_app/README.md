@@ -15,8 +15,8 @@ docker exec k3d-k3s-default-agent-0 mkdir -p /tmp/kube
 
 ### Build images
 ```
-docker build -t maelcom/todo_app:2.2 -f Dockerfile .
-k3d image import maelcom/todo_app:2.2
+docker build -t maelcom/todo_app:2.10 -f Dockerfile .
+k3d image import maelcom/todo_app:2.10
 ```
 
 ### Deploy to existing k3d cluster
@@ -33,4 +33,11 @@ kubectl logs -f deployments/todo-backend-dep
 ```
 # instead of port-forward or NodePort we now use Ingress Service
 curl http://localhost:8081
+
+# manually post todo to backend
+curl -fsS -F "todo-input=yourtext" http://localhost:8081/todos
+
+# access Grafana monitoring
+kubectl port-forward --namespace monitoring svc/grafana 3000:80
+browse http://localhost:3000
 ```
